@@ -1,0 +1,42 @@
+<Window x:Class="AutoSchool.Windows.CarsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление автомобилями" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Автомобили" FontSize="24" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBox x:Name="TxtSearch" Width="200" Margin="0,0,10,0" ToolTip="Поиск по марке/модели/номеру"/>
+            <Button Content="Поиск" Click="BtnSearch_Click" Width="80" Margin="0,0,10,0"/>
+            <Button Content="Обновить" Click="BtnRefresh_Click" Width="80" Margin="0,0,10,0"/>
+            <Button Content="Добавить" Click="BtnAdd_Click" Width="80" Margin="0,0,10,0"/>
+            <Button Content="Редактировать" Click="BtnEdit_Click" Width="100" Margin="0,0,10,0"/>
+            <Button Content="Удалить" Click="BtnDelete_Click" Width="80"/>
+        </StackPanel>
+
+        <DataGrid x:Name="DgCars" Grid.Row="2" AutoGenerateColumns="False" 
+                  IsReadOnly="True" SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40"/>
+                <DataGridTextColumn Header="Марка" Binding="{Binding Brand}" Width="120"/>
+                <DataGridTextColumn Header="Модель" Binding="{Binding Model}" Width="120"/>
+                <DataGridTextColumn Header="Номер" Binding="{Binding PlateNumber}" Width="100"/>
+                <DataGridTextColumn Header="Год" Binding="{Binding Year}" Width="60"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                <DataGridTextColumn Header="Инструктор" Binding="{Binding Instructor.FullName}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,10,0,0">
+            <Button Content="Закрыть" Click="BtnClose_Click" Width="100" HorizontalAlignment="Left"/>
+        </StackPanel>
+    </Grid>
+</Window>

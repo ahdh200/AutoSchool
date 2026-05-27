@@ -1,0 +1,52 @@
+<Window x:Class="AutoSchool.Windows.ScheduleEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование занятия" Height="550" Width="450"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="LblTitle" Text="Новое занятие" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Дата:" Margin="0,5"/>
+            <DatePicker x:Name="DpDate"/>
+
+            <TextBlock Text="Время начала (чч:мм):" Margin="0,5"/>
+            <TextBox x:Name="TxtStart"/>
+
+            <TextBlock Text="Время окончания (чч:мм):" Margin="0,5"/>
+            <TextBox x:Name="TxtEnd"/>
+
+            <TextBlock Text="Тип:" Margin="0,5"/>
+            <ComboBox x:Name="CmbType">
+                <ComboBoxItem Content="Теория"/>
+                <ComboBoxItem Content="Практика"/>
+            </ComboBox>
+
+            <TextBlock Text="Группа:" Margin="0,5"/>
+            <TextBox x:Name="TxtGroup"/>
+
+            <TextBlock Text="Тема:" Margin="0,5"/>
+            <TextBox x:Name="TxtTopic"/>
+
+            <TextBlock Text="Инструктор:" Margin="0,5"/>
+            <ComboBox x:Name="CmbInstructor" DisplayMemberPath="FullName" SelectedValuePath="Id"/>
+
+            <TextBlock Text="Автомобиль:" Margin="0,5"/>
+            <ComboBox x:Name="CmbCar" DisplayMemberPath="PlateNumber" SelectedValuePath="Id"/>
+
+            <TextBlock Text="Кабинет:" Margin="0,5"/>
+            <TextBox x:Name="TxtClassroom"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Сохранить" Click="BtnSave_Click" Width="100" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Click="BtnCancel_Click" Width="100"/>
+        </StackPanel>
+    </Grid>
+</Window>

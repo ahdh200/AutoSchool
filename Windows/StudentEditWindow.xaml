@@ -1,0 +1,50 @@
+<Window x:Class="AutoSchool.Windows.StudentEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование студента" Height="500" Width="500"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="LblTitle" Text="Новый студент" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="ФИО:" Margin="0,5"/>
+            <TextBox x:Name="TxtFullName"/>
+
+            <TextBlock Text="Телефон:" Margin="0,5"/>
+            <TextBox x:Name="TxtPhone"/>
+
+            <TextBlock Text="Email:" Margin="0,5"/>
+            <TextBox x:Name="TxtEmail"/>
+
+            <TextBlock Text="Дата рождения:" Margin="0,5"/>
+            <DatePicker x:Name="DpBirthDate"/>
+
+            <TextBlock Text="Группа:" Margin="0,5"/>
+            <TextBox x:Name="TxtGroup"/>
+
+            <TextBlock Text="Категория:" Margin="0,5"/>
+            <ComboBox x:Name="CmbCategory" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+
+            <TextBlock Text="Статус:" Margin="0,5"/>
+            <ComboBox x:Name="CmbStatus">
+                <ComboBoxItem Content="Обучается"/>
+                <ComboBoxItem Content="Завершил"/>
+                <ComboBoxItem Content="Отчислен"/>
+            </ComboBox>
+
+            <TextBlock Text="Дата начала:" Margin="0,5"/>
+            <DatePicker x:Name="DpStartDate"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Сохранить" Click="BtnSave_Click" Width="100" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Click="BtnCancel_Click" Width="100"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,42 @@
+<Window x:Class="AutoSchool.Windows.AttendanceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Посещаемость" Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Посещаемость" FontSize="24" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBox x:Name="TxtSearch" Width="200" Margin="0,0,10,0" ToolTip="Поиск по ФИО студента"/>
+            <Button Content="Поиск" Click="BtnSearch_Click" Width="80" Margin="0,0,10,0"/>
+            <Button Content="Обновить" Click="BtnRefresh_Click" Width="80" Margin="0,0,10,0"/>
+            <Button Content="Добавить" Click="BtnAdd_Click" Width="80" Margin="0,0,10,0"/>
+            <Button Content="Редактировать" Click="BtnEdit_Click" Width="100" Margin="0,0,10,0"/>
+            <Button Content="Удалить" Click="BtnDelete_Click" Width="80"/>
+        </StackPanel>
+
+        <DataGrid x:Name="DgAttendance" Grid.Row="2" AutoGenerateColumns="False" 
+                  IsReadOnly="True" SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40"/>
+                <DataGridTextColumn Header="Студент" Binding="{Binding Student.FullName}" Width="200"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding Schedule.Date, StringFormat=d}" Width="100"/>
+                <DataGridTextColumn Header="Время" Binding="{Binding Schedule.TimeStart}" Width="70"/>
+                <DataGridTextColumn Header="Тип" Binding="{Binding Schedule.Type}" Width="80"/>
+                <DataGridTextColumn Header="Присутствие" Binding="{Binding IsPresent}" Width="90"/>
+                <DataGridTextColumn Header="Комментарий" Binding="{Binding Comment}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,10,0,0">
+            <Button Content="Закрыть" Click="BtnClose_Click" Width="100" HorizontalAlignment="Left"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,48 @@
+<Window x:Class="AutoSchool.Windows.PaymentEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование оплаты" Height="450" Width="450"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="LblTitle" Text="Новая оплата" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Студент:" Margin="0,5"/>
+            <ComboBox x:Name="CmbStudent" DisplayMemberPath="FullName" SelectedValuePath="Id"/>
+
+            <TextBlock Text="Сумма:" Margin="0,5"/>
+            <TextBox x:Name="TxtAmount"/>
+
+            <TextBlock Text="Дата оплаты:" Margin="0,5"/>
+            <DatePicker x:Name="DpDate"/>
+
+            <TextBlock Text="Тип оплаты:" Margin="0,5"/>
+            <ComboBox x:Name="CmbType">
+                <ComboBoxItem Content="Наличные"/>
+                <ComboBoxItem Content="Карта"/>
+                <ComboBoxItem Content="Рассрочка"/>
+            </ComboBox>
+
+            <TextBlock Text="Статус:" Margin="0,5"/>
+            <ComboBox x:Name="CmbStatus">
+                <ComboBoxItem Content="Оплачено"/>
+                <ComboBoxItem Content="Не оплачено"/>
+                <ComboBoxItem Content="Частично"/>
+            </ComboBox>
+
+            <TextBlock Text="Комментарий:" Margin="0,5"/>
+            <TextBox x:Name="TxtComment" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Сохранить" Click="BtnSave_Click" Width="100" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Click="BtnCancel_Click" Width="100"/>
+        </StackPanel>
+    </Grid>
+</Window>
